@@ -1,0 +1,77 @@
+# ==========================================
+# Unity
+# ==========================================
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+[Mm]emoryCaptures/
+[Rr]ecordings/
+
+# Pliki cache i debugowania Unity
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+sysinfo.txt
+
+# Zbudowane paczki i pliki wykonywalne
+*.apk
+*.aab
+*.unitypackage
+*.app
+
+# ==========================================
+# Visual Studio / VS Code / JetBrains Rider
+# ==========================================
+.vs/
+.vscode/
+.idea/
+.vsconfig
+*.csproj
+*.unityproj
+*.sln
+*.slnx
+*.suo
+*.tmp
+*.user
+*.userprefs
+
+# ==========================================
+# Python (Agent RL)
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.ipynb_checkpoints/
+*.egg-info/
+
+# ==========================================
+# LaTeX (Pliki tymczasowe kompilacji raportu)
+# ==========================================
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+
+# ==========================================
+# System operacyjny
+# ==========================================
+.DS_Store
+Thumbs.db
