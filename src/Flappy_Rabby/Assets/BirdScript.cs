@@ -15,23 +15,42 @@ public class BirdScript : MonoBehaviour
     public Sprite rabbitDown;
     public float velocityThreshold = 1.5f;
 
+    private float defaultGravity;
+    private float screenLimitY;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         logic = GameObject.FindGameObjectWithTag("Logic").GetComponent<LogicScript>();
         if (spriteRenderer == null)
             spriteRenderer = GetComponent<SpriteRenderer>();
+
+        defaultGravity = myRigidbody.gravityScale;
+        if (!logic.isGameStarted)
+        {
+            myRigidbody.gravityScale = 0f;
+            myRigidbody.linearVelocity = Vector2.zero;
+        }
+
+        screenLimitY = Camera.main.orthographicSize + 0.5f;
     }
 
-    // Update is called once per frame
     void Update()
     {
         if (Keyboard.current != null && Keyboard.current.upArrowKey.wasPressedThisFrame && birdIsAlive)
         {
+            if (!logic.isGameStarted)
+            {
+                logic.StartGame();
+                myRigidbody.gravityScale = defaultGravity;
+            }
 
             Debug.Log("zmienna birdIsAlive= " + birdIsAlive);
             myRigidbody.linearVelocity = Vector2.up * flapStrength;
+        }
+
+        if (birdIsAlive && logic.isGameStarted && Mathf.Abs(transform.position.y) > screenLimitY)
+        {
+            Die();
         }
 
         UpdateRabbitSprite();
@@ -39,15 +58,24 @@ public class BirdScript : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        Debug.Log("Ptak zderzyl sie z: " + collision.gameObject.name);
+        if (!birdIsAlive) return;
 
-        logic.gameOver();
+        Debug.Log("Ptak zderzyl sie z: " + collision.gameObject.name);
+        Die();
+    }
+
+    void Die()
+    {
         birdIsAlive = false;
+        logic.GameOver();
+
+        Collider2D col = GetComponent<Collider2D>();
+        if (col != null)
+            col.enabled = false;
     }
 
     void UpdateRabbitSprite()
     {
-        // Unity 6 korzysta z linearVelocity.y (w starszych wersjach było velocity.y)
         float verticalSpeed = myRigidbody.linearVelocity.y;
 
         if (verticalSpeed > velocityThreshold)

@@ -3,34 +3,70 @@ using UnityEngine;
 public class PipeSpawner : MonoBehaviour
 {
     public GameObject pipe;
-    public float spawnRate = 2;
-    private float timer = 0;
-    public float heightOffset = 10;
+    public float pipeHorizontalSpacing = 10f;
+    public float heightOffset = 3.2f;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    [Header("Nazwy obiektów wewnątrz Pipe.prefab")]
+    public string topPipeChildName = "Top Pipe";
+    public string bottomPipeChildName = "Bottom Pipe";
+
+    private float timer = 0f;
+    private LogicScript logic;
+    private bool firstPipeSpawned = false;
+
     void Start()
     {
-        spawnPipe();
+        logic = GameObject.FindGameObjectWithTag("Logic").GetComponent<LogicScript>();
     }
 
-    // Update is called once per frame
     void Update()
     {
-        if(timer < spawnRate)
+        if (logic == null || !logic.isGameStarted || logic.isGameOver)
+            return;
+
+        if (!firstPipeSpawned)
         {
-            timer = timer + Time.deltaTime;
+            spawnPipe();
+            firstPipeSpawned = true;
+            return;
+        }
+
+        float currentSpawnRate = pipeHorizontalSpacing / logic.GetCurrentMoveSpeed();
+
+        if (timer < currentSpawnRate)
+        {
+            timer += Time.deltaTime;
         }
         else
         {
             spawnPipe();
-            timer = 0;
-        }   
+            timer = 0f;
+        }
     }
+
     void spawnPipe()
     {
         float lowestPoint = transform.position.y - heightOffset;
         float highestPoint = transform.position.y + heightOffset;
 
-        Instantiate(pipe, new Vector3(transform.position.x,Random.Range(lowestPoint, highestPoint),0), transform.rotation);
+        GameObject newPipe = Instantiate(
+            pipe,
+            new Vector3(transform.position.x, Random.Range(lowestPoint, highestPoint), 0),
+            transform.rotation
+        );
+
+        // Zwężenie szczeliny na progach 25, 50 i 75 punktów
+        float shrink = logic.GetGapShrinkAmount();
+        if (shrink > 0f)
+        {
+            Transform topPipe = newPipe.transform.Find(topPipeChildName);
+            Transform bottomPipe = newPipe.transform.Find(bottomPipeChildName);
+
+            if (topPipe != null && bottomPipe != null)
+            {
+                topPipe.localPosition += Vector3.down * (shrink / 2f);
+                bottomPipe.localPosition += Vector3.up * (shrink / 2f);
+            }
+        }
     }
 }

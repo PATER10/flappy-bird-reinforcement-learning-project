@@ -2,24 +2,28 @@ using UnityEngine;
 
 public class PipeMoveScript : MonoBehaviour
 {
-    public float moveSpeed = 5;
-    public float deadZone = -45;
+    public float moveSpeed = 5f;
+    public float deadZone = -45f;
+    private LogicScript logic;
 
-    public float timeTilDeath = 10;
-    private float timer = 0;
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        logic = FindFirstObjectByType<LogicScript>();
     }
 
-    // Update is called once per frame
     void Update()
     {
+        if (logic != null && (!logic.isGameStarted || logic.isGameOver))
+            return;
+
+        if (logic != null)
+        {
+            moveSpeed = logic.GetCurrentMoveSpeed();
+        }
+
         transform.position = transform.position + (Vector3.left * moveSpeed) * Time.deltaTime;
 
-        if(transform.position.x < deadZone)
+        if (transform.position.x < deadZone)
         {
             Destroy(gameObject);
         }
