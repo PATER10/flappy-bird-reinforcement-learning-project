@@ -91,4 +91,17 @@ public class BirdScript : MonoBehaviour
             spriteRenderer.sprite = rabbitNeutral;
         }
     }
+    // Wywoływane przez RLTcpServer przy akcji = 1
+    public void AgentFlap()
+    {
+        if (!birdIsAlive) return;
+
+        if (!logic.isGameStarted)
+        {
+            logic.StartGame();
+            myRigidbody.gravityScale = defaultGravity;
+        }
+
+        myRigidbody.linearVelocity = Vector2.up * flapStrength;
+    }
 }
