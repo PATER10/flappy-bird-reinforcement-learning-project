@@ -1,10 +1,10 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.10.17)  5 NOV 2026 19:24
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.10.17)  17 DEC 2026 21:40
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
  %&-line parsing enabled.
-**"c:/Users/Patryk Kubik/Desktop/UszW__szablon_raportu/szablon_raportu.tex"
-(c:/Users/Patryk Kubik/Desktop/UszW__szablon_raportu/szablon_raportu.tex
+**e:/Unity_projects/flappy-bird-reinforcement-learning-project/report/szablon_raportu.tex
+(e:/Unity_projects/flappy-bird-reinforcement-learning-project/report/szablon_raportu.tex
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
 (C:\Users\Patryk Kubik\AppData\Local\Programs\MiKTeX\tex/latex/base\article.cls
@@ -607,7 +607,7 @@ Package: listings 2025/11/14 1.11b (Carsten Heinz)
 (C:\Users\Patryk Kubik\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstlang1.sty
 File: lstlang1.sty 2025/11/14 1.11b listings language file
 ))
-Package hyperref Info: Option `colorlinks' set `true' on input line 18.
+Package hyperref Info: Option `colorlinks' set `true' on input line 19.
 )
 LaTeX Font Info:    Trying to load font information for T1+lmr on input line 8.
  (C:\Users\Patryk Kubik\AppData\Local\Programs\MiKTeX\tex/latex/lm\t1lmr.fd
@@ -758,52 +758,250 @@ Overfull \hbox (3.22766pt too wide) in paragraph at lines 24--25
 LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 44.
 (C:\Users\Patryk Kubik\AppData\Local\Programs\MiKTeX\tex/latex/lm\ts1lmr.fd
 File: ts1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
-) [2{C:/Users/Patryk Kubik/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ts1.enc}] [3{C:/Users/Patryk Kubik/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathit.enc}] [4{C:/Users/Patryk Kubik/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-rm.enc}{C:/Users/Patryk Kubik/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathex.enc}{C:/Users/Patryk Kubik/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathsy.enc}] [5] [6]
-Underfull \hbox (badness 10000) in paragraph at lines 244--244
+) [2{C:/Users/Patryk Kubik/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ts1.enc}] [3{C:/Users/Patryk Kubik/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathit.enc}]
+Underfull \hbox (badness 10000) in paragraph at lines 111--113
+
+ []
+
+[4{C:/Users/Patryk Kubik/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-rm.enc}{C:/Users/Patryk Kubik/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathex.enc}{C:/Users/Patryk Kubik/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathsy.enc}]
+Underfull \hbox (badness 10000) in paragraph at lines 135--137
+
+ []
+
+[5] [6]
+LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <12> not available
+(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 204.
+
+Overfull \hbox (1.08257pt too wide) in paragraph at lines 224--225
+[]\T1/lmr/bx/n/12 Agent heu-ry-styczny (\T1/lmtt/b/n/12 HeuristicAgent\T1/lmr/bx/n/12 ): \T1/lmr/m/n/12 de-ter-mi-ni-styczny ste-row-nik re-gu-ªowy wy-
+ []
+
+[7]
+Underfull \hbox (badness 10000) in paragraph at lines 253--253
+[]|\T1/lmr/m/n/12 Architektura warstw ukry-tych
+ []
+
+[8] [9]
+Overfull \hbox (51.59026pt too wide) in paragraph at lines 339--339
+[]\T1/lmtt/m/n/12 git clone https://github.com/PATER10/flappy-bird-reinforcement-learning-project.git 
+ []
+
+[10]
+Overfull \hbox (40.4814pt too wide) in paragraph at lines 346--347
+[]\T1/lmr/m/n/12 Na sys-te-mie Li-nux/macOS ak-ty-wa-cja ±ro-do-wi-ska wir-tu-al-nego to \T1/lmtt/m/n/12 source .venv/bin/activate\T1/lmr/m/n/12 . 
+ []
+
+[11]
+Underfull \hbox (badness 10000) in paragraph at lines 401--401
 []|\T1/lmr/m/n/12 26/10/2026
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 244--244
+Underfull \hbox (badness 10000) in paragraph at lines 401--401
 \T1/lmr/m/n/12 -
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 244--244
+Underfull \hbox (badness 10000) in paragraph at lines 401--401
 \T1/lmr/m/n/12 wy-bra-nia te-matu
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 244--244
+Underfull \hbox (badness 10000) in paragraph at lines 401--401
 \T1/lmr/m/n/12 pro-jektu, po-moc
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 244--244
+Underfull \hbox (badness 10000) in paragraph at lines 401--401
 \T1/lmr/m/n/12 szych roz-dzia-ªów
  []
 
 
-Overfull \hbox (104.94716pt too wide) in paragraph at lines 244--245
+Overfull \hbox (104.94716pt too wide) in paragraph at lines 401--402
 []|\T1/lmr/m/n/12 https://share.gemini.google/KI2bDKycjaVm
  []
 
 
-Underfull \hbox (badness 1152) in paragraph at lines 244--245
+Underfull \hbox (badness 1152) in paragraph at lines 401--402
 \T1/lmr/m/n/12 / Wszyst-kie tre-±ci zo-
  []
 
 
-Underfull \hbox (badness 7796) in paragraph at lines 244--245
+Underfull \hbox (badness 7796) in paragraph at lines 401--402
 \T1/lmr/m/n/12 do wy-ma-ga«, zgodne
  []
 
 
-Underfull \hbox (badness 2111) in paragraph at lines 244--245
+Underfull \hbox (badness 2111) in paragraph at lines 401--402
 \T1/lmr/m/n/12 opisy zo-staªy uj¦te w
  []
 
-[7] (szablon_raportu.aux)
+
+Underfull \hbox (badness 10000) in paragraph at lines 402--402
+[]|\T1/lmr/m/n/12 20/11/2026
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 402--402
+\T1/lmr/m/n/12 -
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 402--402
+[]|\T1/lmr/m/n/12 Gemini Hy-dro-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 402--402
+[]|\T1/lmr/m/n/12 Tworzenie ra-
+ []
+
+
+Underfull \hbox (badness 2096) in paragraph at lines 402--402
+\T1/lmr/m/n/12 portu, pro-po-zy-cja
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 402--402
+\T1/lmr/m/n/12 eks-pe-ry-men-tów,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 402--402
+\T1/lmr/m/n/12 przy-go-to-wa-nie
+ []
+
+
+Underfull \hbox (badness 5050) in paragraph at lines 402--402
+\T1/lmr/m/n/12 skryptu do ob-li-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 402--402
+\T1/lmr/m/n/12 cze« ogra-ni-cze«
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 402--402
+\T1/lmr/m/n/12 ±ro-do-wi-ska oraz
+ []
+
+
+Underfull \hbox (badness 2865) in paragraph at lines 402--402
+\T1/lmr/m/n/12 in-struk-cji uru-cho-
+ []
+
+
+Overfull \hbox (109.5183pt too wide) in paragraph at lines 402--403
+[]|\T1/lmr/m/n/12 https://share.gemini.google/CqGKNzGf76pN
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 402--403
+\T1/lmr/m/n/12 / Wy-ge-ne-ro-wany
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 402--403
+\T1/lmr/m/n/12 kod ser-wera TCP
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 402--403
+\T1/lmr/m/n/12 (\T1/lmtt/m/n/12 RLTcpServer.cs\T1/lmr/m/n/12 ),
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 402--403
+\T1/lmr/m/n/12 agenta DQN
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 402--403
+\T1/lmr/m/n/12 (\T1/lmtt/m/n/12 src/dqn_agent.py\T1/lmr/m/n/12 )
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 402--403
+\T1/lmr/m/n/12 oraz in-struk-cj¦ uru-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 402--403
+\T1/lmr/m/n/12 cho-mie-nia zin-te-gro-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 402--403
+\T1/lmr/m/n/12 wano z pro-jek-tem
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 402--403
+\T1/lmr/m/n/12 Unity i zwe-ry-fi-ko-
+ []
+
+
+Underfull \hbox (badness 3536) in paragraph at lines 402--403
+\T1/lmr/m/n/12 wano lo-kal-nie w ±ro-
+ []
+
+
+Underfull \hbox (badness 2073) in paragraph at lines 402--403
+\T1/lmr/m/n/12 do-wi-sku .venv. Skrypt
+ []
+
+
+Overfull \hbox (73.14569pt too wide) in paragraph at lines 402--403
+\T1/lmtt/m/n/12 experiments/verify_kinematics.py
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 402--403
+\T1/lmr/m/n/12 uru-cho-miono lo-kal-nie,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 402--403
+\T1/lmr/m/n/12 po-twier-dza-j¡c wy-niki
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 402--403
+\T1/lmr/m/n/12 i ak-tu-ali-zu-j¡c prze-
+ []
+
+
+Underfull \hbox (badness 4454) in paragraph at lines 402--403
+\T1/lmr/m/n/12 ms); tre-±ci ra-portu i
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 402--403
+\T1/lmr/m/n/12 plan eks-pe-ry-men-tów
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 402--403
+\T1/lmr/m/n/12 E1--E3 zwe-ry-fi-ko-wano
+ []
+
+[12]
+Underfull \hbox (badness 1082) in paragraph at lines 417--418
+[]\T1/lmr/m/n/12 Game Ma-ker's To-ol-kit, \T1/lmr/m/it/12 The Unity Tu-to-rial For Com-plete Be-gin-ners\T1/lmr/m/n/12 , YouTube,
+ []
+
+[13]
+Underfull \hbox (badness 10000) in paragraph at lines 423--424
+[]\T1/lmr/m/n/12 Zasoby gra-ficzne prze-szkód (\T1/lmr/m/it/12 pi-pes\T1/lmr/m/n/12 ), Drop-box, [][]$\T1/lmtt/m/n/12 https : / / www . dropbox .
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 423--424
+\T1/lmtt/m/n/12 com / scl / fo / h8k4jhq564idb46j31czk / AHeDl5TZW6pZi6ZmSCXiaaM ? rlkey =
+ []
+
+[14] (szablon_raportu.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
@@ -812,17 +1010,17 @@ Package rerunfilecheck Info: File `szablon_raportu.out' has not changed.
 (rerunfilecheck)             Checksum: 7447605DA734EA4A00C4C29C38622012;3422.
  ) 
 Here is how much of TeX's memory you used:
- 26538 strings out of 467871
- 505384 string characters out of 5414951
- 1077634 words of memory out of 5000000
- 54933 multiletter control sequences out of 15000+600000
- 685049 words of font info for 85 fonts, out of 8000000 for 9000
+ 26566 strings out of 467871
+ 505879 string characters out of 5414951
+ 1082634 words of memory out of 5000000
+ 54941 multiletter control sequences out of 15000+600000
+ 685367 words of font info for 86 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 103i,12n,111p,559b,584s stack positions out of 10000i,1000n,20000p,200000b,200000s
-<C:/Users/Patryk Kubik/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx12.pfb><C:/Users/Patryk Kubik/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmex10.pfb><C:/Users/Patryk Kubik/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi12.pfb><C:/Users/Patryk Kubik/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi8.pfb><C:/Users/Patryk Kubik/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr12.pfb><C:/Users/Patryk Kubik/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr17.pfb><C:/Users/Patryk Kubik/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri12.pfb><C:/Users/Patryk Kubik/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Users/Patryk Kubik/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt12.pfb>
-Output written on szablon_raportu.pdf (7 pages, 195177 bytes).
+ 103i,12n,111p,907b,656s stack positions out of 10000i,1000n,20000p,200000b,200000s
+<C:/Users/Patryk Kubik/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx12.pfb><C:/Users/Patryk Kubik/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmex10.pfb><C:/Users/Patryk Kubik/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi12.pfb><C:/Users/Patryk Kubik/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi8.pfb><C:/Users/Patryk Kubik/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr12.pfb><C:/Users/Patryk Kubik/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr17.pfb><C:/Users/Patryk Kubik/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr8.pfb><C:/Users/Patryk Kubik/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri12.pfb><C:/Users/Patryk Kubik/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Users/Patryk Kubik/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy6.pfb><C:/Users/Patryk Kubik/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy8.pfb><C:/Users/Patryk Kubik/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtk10.pfb><C:/Users/Patryk Kubik/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt12.pfb>
+Output written on szablon_raportu.pdf (14 pages, 302599 bytes).
 PDF statistics:
- 233 PDF objects out of 1000 (max. 8388607)
- 40 named destinations out of 1000 (max. 500000)
+ 303 PDF objects out of 1000 (max. 8388607)
+ 59 named destinations out of 1000 (max. 500000)
  197 words of extra memory for PDF output out of 10000 (max. 10000000)
 

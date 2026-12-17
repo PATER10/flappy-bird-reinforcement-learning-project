@@ -22,7 +22,7 @@ Numer albumu & 179538 \\
 Kierunek/specjalność & Informatyka/Sztuczna Inteligencja \\
 Tytuł projektu & Zastosowanie uczenia ze wzmocnieniem w grze typu Flappy Bird \\
 Link do repozytorium & \url{https://github.com/PATER10/flappy-bird-reinforcement-learning-project} \\
-Data oddania & Do uzupełnienia \\
+Data oddania & 17.12.2026 \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -31,7 +31,7 @@ Data oddania & Do uzupełnienia \\
 
 \subsection{Opis problemu}
 
-Projekt polega na rozwiązaniu problemu nieskończonego horyzontu (survivalowego) w dynamicznym środowisku przewijanym bocznie (2D). Agent sterujący obiektem (ptakiem) musi poruszać się w przestrzeni, podlegając wirtualnej grawitacji, i unikać kolizji z pojawiającymi się na jego drodze przeszkodami (rurami). Zderzenie z dowolną przeszkodą lub podłożem kończy próbę.
+Projekt polega na rozwiązaniu problemu nieskończonego horyzontu (survivalowego) w dynamicznym środowisku przewijanym bocznie (2D). Agent sterujący obiektem (królikiem) musi poruszać się w przestrzeni, podlegając wirtualnej grawitacji, i unikać kolizji z pojawiającymi się na jego drodze przeszkodami (rurami). Zderzenie z dowolną przeszkodą lub podłożem kończy próbę.
 
 \subsection{Cel agenta}
 
@@ -39,21 +39,21 @@ Celem agenta jest maksymalizacja skumulowanej nagrody, co przekłada się na prz
 
 \subsection{Uzasadnienie zastosowania uczenia się ze wzmocnieniem}
 
-Problem gry Flappy Bird stanowi klasyczny przykład procesu decyzyjnego, w którym uczenie się ze wzmocnieniem (RL) ma ogromne zastosowanie, ponieważ:
+Problem gry Flappy Rabby stanowi klasyczny przykład procesu decyzyjnego, w którym uczenie się ze wzmocnieniem (RL) ma ogromne zastosowanie, ponieważ:
 \begin{itemize}
     \item agent musi sekwencyjnie i w czasie rzeczywistym podejmować decyzję o wykonaniu skoku lub powstrzymaniu się od niego na podstawie zmieniających się współrzędnych przeszkód,
     \item każda decyzja (np. skok) bezpośrednio wpływa na przyszły stan środowiska -- zbyt wczesny lub zbyt późny skok może doprowadzić do nieuchronnej kolizji w kolejnych klatkach symulacji,
     \item istotny jest wynik długoterminowy, a nie natychmiastowa nagroda -- pojedynczy skok może nie przynieść od razu punktu (nagrody), ale jest niezbędny do uniknięcia uderzenia w rurę oddaloną o kilkadziesiąt pikseli,
-    \item problem ten cechuje się bardzo dużą, ciągłą przestrzenią stanów. Zastosowanie agenta uczącego się (w szczególności metod Deep RL) jest uzasadnione, ponieważ agent jest w stanie sam wywnioskować optymalną politykę sterowania, bez konieczności ręcznego programowania reguł ,,jeżeli ptak jest $x$ centymetrów od rury, to skacz'', które byłyby nieskuteczne.
+    \item problem ten cechuje się bardzo dużą, ciągłą przestrzenią stanów. Zastosowanie agenta uczącego się (w szczególności metod Deep RL) jest uzasadnione, ponieważ agent jest w stanie sam wywnioskować optymalną politykę sterowania, bez konieczności ręcznego programowania reguł ,,jeżeli królik jest $x$ centymetrów od rury, to skacz'', które byłyby nieskuteczne.
 \end{itemize}
 
 \section{Formalizacja problemu RL/MDP}
 
 \subsection{Agent i środowisko}
 
-Agentem w tym problemie jest model algorytmiczny (oparty na głębokiej sieci neuronowej), który odpowiada za sterowanie ptakiem. Środowiskiem jest fizyczny silnik gry stworzony w Unity, który zarządza grawitacją, ruchem obiektu i generowaniem przeszkód. W jednym kroku epizodu:
+Agentem w tym problemie jest model algorytmiczny (oparty na głębokiej sieci neuronowej), który odpowiada za sterowanie królikiem. Środowiskiem jest fizyczny silnik gry stworzony w Unity, który zarządza grawitacją, ruchem obiektu i generowaniem przeszkód. W jednym kroku epizodu:
 \begin{enumerate}
-    \item Środowisko mierzy aktualne współrzędne ptaka i rur, po czym przesyła te dane (stan) do agenta poprzez interfejs API.
+    \item Środowisko mierzy aktualne współrzędne królika i rur, po czym przesyła te dane (stan) do agenta poprzez interfejs API.
     \item Agent na podstawie otrzymanych danych liczbowych podejmuje decyzję o akcji.
     \item Agent wysyła akcję z powrotem do środowiska.
     \item Środowisko (Unity) wykonuje ruch, sprawdza kolizje i wylicza nagrodę, po czym cały proces się powtarza dla nowej klatki animacji.
@@ -68,8 +68,8 @@ W tym przypadku agent otrzymuje obserwację, która bardzo dokładnie odwzorowuj
 \toprule
 Składowa stanu/obserwacji & Znaczenie \\
 \midrule
-\texttt{bird\_y} & Współrzędna Y położenia ptaka na ekranie. \\
-\texttt{bird\_velocity} & Aktualna prędkość opadania lub wznoszenia ptaka. \\
+\texttt{bird\_y} & Współrzędna Y położenia królika na ekranie. \\
+\texttt{bird\_velocity} & Aktualna prędkość opadania lub wznoszenia królika. \\
 \texttt{pipe\_dist\_x} & Odległość w poziomie do najbliższej nadciągającej rury. \\
 \texttt{pipe\_gap\_y} & Współrzędna Y środka wolnej przestrzeni (szczeliny) pomiędzy dolną a górną rurą. \\
 \bottomrule
@@ -85,103 +85,214 @@ Zbiór akcji dostępnych dla agenta jest dyskretny i bardzo mały. W każdym kro
 \toprule
 Akcja & Opis \\
 \midrule
-\texttt{0} (Brak akcji) & Ptak nie podejmuje żadnego działania, opadając swobodnie pod wpływem grawitacji. \\
-\texttt{1} (Skok) & Agent uruchamia impuls siły działający na ptaka pionowo w górę, nadając mu natychmiastową prędkość wznoszenia. \\
+\texttt{0} (Brak akcji) & Królik nie podejmuje żadnego działania, opadając swobodnie pod wpływem grawitacji. \\
+\texttt{1} (Skok) & Agent uruchamia impuls siły działający na królika pionowo w górę, nadając mu natychmiastową prędkość wznoszenia. \\
 \bottomrule
 \end{tabular}
 \end{center}
 
 \subsection{Funkcja nagrody}
 
-Funkcja nagrody została zaprojektowana w taki sposób, aby promować przetrwanie i unikanie przeszkód. 
+Funkcja nagrody została zaprojektowana w taki sposób, aby promować przetrwanie i unikanie przeszkód.
+W wersji bazowej za każdy przeżyty krok przyznawano stałą nagrodę $+0{,}1$.
+Po pierwszych testach zastąpiono ją kształtowaniem (reward shaping) względem odległości od środka szczeliny:
 
 \begin{equation}
-    r_t = \begin{cases} 
+    r_t = \begin{cases}
     -100 & \text{za kolizję (rura, ziemia, wyjście poza ekran),} \\
     +10 & \text{za pomyślny przelot przez szczelinę pomiędzy rurami,} \\
-    +0.1 & \text{za każdy przeżyty krok (brak kolizji i brak przelotu).}
+    0{,}1 - 0{,}15 \cdot \lvert \tilde{y}_{\mathrm{bird}} - \tilde{y}_{\mathrm{gap}} \rvert
+      & \text{za każdy przeżyty krok (brak kolizji i brak przelotu),}
     \end{cases}
 \end{equation}
+gdzie $\tilde{y}_{\mathrm{bird}}$ oraz $\tilde{y}_{\mathrm{gap}}$ to znormalizowane współrzędne pionowe królika i środka szczeliny.
+Im bliżej środka przejścia znajduje się agent, tym wyższa nagroda za krok; oddalenie od szczeliny zmniejsza sygnał.
+
+Po pierwszych testach wprowadzono także \texttt{actionRepeat} $= 4$: jedna decyzja agenta jest utrzymywana przez cztery kolejne kroki fizyki Unity, zanim środowisko zwróci kolejną obserwację i nagrodę.
+Zmniejsza to częstotliwość decyzji względem surowych klatek symulacji i ułatwia uczenie sterowania skokiem. \\
 
 W tej sekcji wyjaśniono:
 \begin{itemize}
-    \item \textbf{za co agent otrzymuje nagrodę dodatnią:} Agent otrzymuje dużą nagrodę dodatnią (+10) za bezpieczne pokonanie przeszkody (przekroczenie współrzędnej X rury). Otrzymuje również bardzo małą nagrodę (+0.1) ułamkową za samo utrzymanie się przy życiu w każdej klatce symulacji.
+    \item \textbf{za co agent otrzymuje nagrodę dodatnią:} Agent otrzymuje dużą nagrodę dodatnią (+10) za bezpieczne pokonanie przeszkody (przekroczenie współrzędnej X rury). Za przeżycie kroku otrzymuje nagrodę kształtowaną względem odległości od szczeliny (wzór powyżej), a nie stałą wartość $+0{,}1$.
     \item \textbf{za co agent otrzymuje karę:} Agent otrzymuje dotkliwą karę (-100) za zderzenie z rurą, uderzenie w podłoże, a także za wylecenie poza górną krawędź ekranu.
-    \item \textbf{czy występuje kara za krok:} W klasycznym ujęciu, gdzie celem jest jak najszybsze dotarcie do mety, stosuje się ujemną karę za krok. Ponieważ w grze Flappy Bird celem jest przetrwanie (nieskończony horyzont), zamiast ujemnej kary za krok zastosowano minimalną nagrodę dodatnią za krok, zachęcającą agenta do unikania stanów terminalnych.
+    \item \textbf{czy występuje kara za krok:} W klasycznym ujęciu, gdzie celem jest jak najszybsze dotarcie do mety, stosuje się ujemną karę za krok. Ponieważ w grze Flappy Rabby celem jest przetrwanie (nieskończony horyzont), zamiast ujemnej kary za krok zastosowano dodatnią, kształtowaną nagrodę za przeżycie, zachęcającą jednocześnie do życia i do trzymania się osi szczeliny.
     \item \textbf{czy występują ograniczenia twarde lub miękkie:} Ograniczenia twarde stanowią fizyczne kolidery środowiska -- obiekty rur oraz podłoże. Ich naruszenie jest niedozwolone i natychmiast kończy epizod porażką.
-    \item \textbf{czy nagroda nie zachęca agenta do niepożądanego zachowania:} Funkcja nagrody uwzględnia karę za opuszczenie obszaru gry od góry (wylecenie poza ekran). Zapobiega to niepożądanemu zachowaniu, polegającemu na ciągłym skakaniu, aby przelecieć bezpiecznie wysoko nad rurami, omijając w ten sposób przeszkody.
+    \item \textbf{czy nagroda nie zachęca agenta do niepożądanego zachowania:} Funkcja nagrody uwzględnia karę za opuszczenie obszaru gry od góry (wylecenie poza ekran). Zapobiega to niepożądanemu zachowaniu, polegającemu na ciągłym skakaniu, aby przelecieć bezpiecznie wysoko nad rurami, omijając w ten sposób przeszkody. Dodatkowo shaping karze dryf z dala od szczeliny, więc samo ,,latanie wysoko'' nie jest już opłacalne nawet przed kolizją.
 \end{itemize}
 
 \subsection{Warunki zakończenia epizodu}
 
 Epizod (jedna próba przejścia gry) ulega natychmiastowemu zakończeniu po wejściu środowiska w stan terminalny. Następuje to w przypadku spełnienia co najmniej jednego z poniższych warunków:
 \begin{itemize}
-    \item \textbf{Kolizja z przeszkodą:} Punkt kolizyjny ptaka wejdzie w interakcję z prostokątem kolizyjnym dolnej lub górnej rury.
-    \item \textbf{Kolizja z podłożem:} Ptak opadnie na poziom ziemi.
-    \item \textbf{Opuszczenie obszaru gry:} Ptak wyleci poza górną krawędź ekranu (zabezpieczenie przed omijaniem rur górą).
+    \item \textbf{Kolizja z przeszkodą:} Punkt kolizyjny królika wejdzie w interakcję z prostokątem kolizyjnym dolnej lub górnej rury.
+    \item \textbf{Kolizja z podłożem:} Królik opadnie na poziom ziemi.
+    \item \textbf{Opuszczenie obszaru gry:} Królik wyleci poza górną krawędź ekranu (zabezpieczenie przed omijaniem rur górą).
     \item \textbf{Osiągnięcie celu (limit rur):} Agent z powodzeniem pokona 100 rur bez kolizji. Jest to sztuczny warunek zakończenia wprowadzony w celu uniknięcia nieskończonych epizodów w przypadku wyuczenia się przez agenta optymalnej polityki sterowania.
 \end{itemize}
 
 \subsection{Założenia i ograniczenia środowiska}
 
+Środowisko projektu to autorska gra \textbf{Flappy Rabby}: mechanika jest wzorowana na klasycznym Flappy Bird, lecz sterowanym obiektem jest królik, a nie ptak.
+W tekście formalizacji nazwy typu \texttt{bird\_y} odnoszą się do pozycji królika -- to historyczne nazwy składowych obserwacji w kodzie, a nie opis bohatera. \\
+
 W ramach projektu przyjęto następujące założenia i uproszczenia modelu środowiska:
 \begin{itemize}
-    \item \textbf{Reprezentacja stanu:} Zrezygnowano z analizy obrazu (pikseli) na rzecz bezpośredniego przekazywania dokładnych współrzędnych przestrzennych. Agent ,,nie widzi'' gry, lecz analizuje wektor liczb. Znacząco zmniejsza to złożoność obliczeniową i pozwala na wykorzystanie prostszej architektury sieci.
+    \item \textbf{Reprezentacja stanu:} Zrezygnowano z analizy obrazu (pikseli) na rzecz bezpośredniego przekazywania znormalizowanych współrzędnych przestrzennych. Agent ,,nie widzi'' gry, lecz analizuje wektor liczb. Znacząco zmniejsza to złożoność obliczeniową i pozwala na wykorzystanie prostszej architektury sieci.
     \item \textbf{Uproszczona fizyka:} Model fizyczny środowiska uwzględnia jedynie stałą siłę grawitacji (działającą wzdłuż osi Y) oraz skokowe impulsy siły (akcja skoku). Pominęto efekty aerodynamiczne, takie jak opór powietrza, rotację obiektu czy zmienny wiatr.
+    \item \textbf{Progresywny wzrost trudności:} Środowisko nie jest stacjonarne w trakcie epizodu. Po przekroczeniu 10 punktów prędkość przesuwania rur rośnie liniowo wraz z wynikiem (od wartości bazowej do zadanego maksimum). Dodatkowo na progach 25, 50 i 75 punktów szczelina pomiędzy rurami jest stopniowo zwężana. Agent musi więc nie tylko nauczyć się przelotu przez jedną przeszkodę, lecz także dostosować politykę do coraz trudniejszych warunków w dalszej części epizodu.
     \item \textbf{Komunikacja przez API:} Ponieważ agent (Python) i środowisko (Unity) komunikują się przez zewnętrzny interfejs, pomija się kwestię mikrosekundowych opóźnień sieciowych (tzw. lagów). Zakłada się, że przy symulacji uruchomionej w przyspieszonym czasie wymiana pakietów stanu i akcji zachodzi w sposób w pełni synchroniczny z klatkami fizyki.
 \end{itemize}
+
+\textbf{Weryfikacja osiągalności kinematycznej.}
+Wraz z~postępem gry środowisko staje się trudniejsze: po 10.\ punkcie prędkość pozioma rośnie liniowo ($10{,}0 \rightarrow 14{,}5\ \text{j./s}$ na 100.\ poziomie, tj.\ $+0{,}05\ \text{j./s}$ za punkt), a~szczelina zwęża się z~$14{,}58\ \text{j.}$ do $7{,}08\ \text{j.}$ na poziomie~75 (kolejno o~$2{,}5$, $5{,}0$ i~$7{,}5\ \text{j.}$). Poniżej sprawdzono, czy skrajne przejścia pomiędzy przeszkodami pozostają wykonalne dla fizyki Unity ($g_{\mathrm{eff}} = 9{,}81 \cdot 4{,}5 = 44{,}145\ \text{j./s}^2$, $v_{\mathrm{flap}} = 20\ \text{j./s}$, odstęp środków rur $22{,}0\ \text{j.}$, szerokość rury $4{,}28\ \text{j.}$, przesunięcie pionowe rur w~zakresie $\pm 7\ \text{j.}$, średnica królika $0{,}30\ \text{j.}$, co daje wolny prześwit $7{,}08 - 0{,}30 = 6{,}78\ \text{j.}$).
+
+Wysokość pojedynczego skoku oraz czas swobodnego przelotu pomiędzy kolejnymi rurami na 100.\ poziomie wynoszą odpowiednio:
+\begin{equation}
+    h_{\mathrm{wzn}} = \frac{v_{\mathrm{flap}}^2}{2 g_{\mathrm{eff}}} \approx 4{,}53\ \text{j.},
+    \qquad
+    \Delta t_{\mathrm{przelot}} = \frac{22{,}0 - 4{,}28}{14{,}5} \approx 1{,}22\ \text{s}.
+\end{equation}
+
+\vspace{0.4em}
+\begin{center}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.34\textwidth}
+                    >{\raggedright\arraybackslash}p{0.21\textwidth}
+                    >{\raggedright\arraybackslash}p{0.37\textwidth} @{}}
+\toprule
+\textbf{Warunek (100.~pkt)} & \textbf{Wartość} & \textbf{Wniosek} \\
+\midrule
+Wysokość skoku vs prześwit & $4{,}53$ / $6{,}78\ \text{j.}$ & Pojedynczy skok zajmuje $66{,}8\%$ wolnej szczeliny (mieści się). \\
+\addlinespace[5pt]
+Przejście \mbox{dół--góra}\newline($\Delta y = 14\ \text{j.}$) & ok.~$18{,}0\ \text{j.}$ w~$1{,}22\ \text{s}$ & Osiągalne (np.~przy skoku co~$0{,}24\ \text{s}$). \\
+\addlinespace[5pt]
+Przejście \mbox{góra--dół}\newline(spadek z~$v_0 = 0$) & ok.~$33{,}0\ \text{j.}$ w~$1{,}22\ \text{s}$ & Osiągalne (duży zapas ponad~$14\ \text{j.}$). \\
+\addlinespace[5pt]
+Okno skoku ratującego\newline(\mbox{góra--dół}) & $103$--$147\ \text{ms}$ & Większe niż krok decyzyjny $80\ \text{ms}$ (\texttt{actionRepeat} $= 4$). \\
+\bottomrule
+\end{tabular}
+\end{center}
+\vspace{0.4em}
+
+\noindent Numeryczna symulacja trajektorii (\texttt{experiments/verify\_kinematics.py}) dla skrajnego przelotu $+7 \rightarrow -7$ pokazuje, że jedynym warunkiem brzegowym przy przejściu góra--dół jest zakaz wykonania skoku dokładnie na wylocie z~górnej rury (ostatni impuls musi nastąpić co najmniej $0{,}04\ \text{s}$ przed jej końcem). Warto też zaznaczyć, że podane okno $103$--$147\ \text{ms}$ zakłada możliwość chwilowego zejścia królika nieco poniżej dolnej krawędzi kolejnej szczeliny przed wlotem w~rurę; bez takiego zapasu okno pojedynczego skoku kurczy się do $53$--$59\ \text{ms}$, co bywa krótsze niż krok decyzyjny środowiska ($80\ \text{ms}$) i~stanowi naturalne ograniczenie obecnej dyskretyzacji.
 
 \section{Implementacja}
 
 \subsection{Struktura repozytorium}
 
-Należy krótko opisać strukturę repozytorium i najważniejsze pliki projektu.
+Repozytorium jest podzielone na kod środowiska i agentów, sprawozdanie oraz wyniki eksperymentów.
+Najważniejsze elementy:
 
 \begin{verbatim}
-repozytorium/
+flappy-bird-reinforcement-learning-project/
 |-- src/
-|-- experiments/
-|-- report/
-|-- results/
+|   |-- main.py              # trening, ewaluacja, baseline
+|   |-- env.py               # klient TCP
+|   |-- baseline_agent.py    # agent losowy i heurystyczny
+|   |-- dqn_agent.py         # DQN (sieć, replay, uczenie)
+|   `-- Flappy_Rabby/        # projekt Unity (gra, RLTcpServer)
+|-- report/                  # źródła LaTeX sprawozdania
+|-- results/                 # modele .pth, logi CSV, wykresy
+|-- experiments/             # miejsce na skrypty eksperymentów
+|-- requirements.txt
 `-- README.md
 \end{verbatim}
 
 \subsection{Środowisko}
 
-Należy opisać sposób implementacji środowiska, w szczególności funkcje inicjalizacji epizodu oraz wykonania kroku środowiska.
+Środowisko symulacyjne składa się z~dwóch współpracujących warstw: silnika gry w~środowisku Unity~6 oraz lekkiej warstwy klienckiej w~języku Python.
+
+\textbf{Warstwa Unity (\texttt{RLTcpServer.cs}).}
+Komponent \texttt{RLBridge} uruchamia lokalny serwer gniazd TCP na porcie \texttt{5005} i~synchronicznie steruje czasem symulacji.
+Po odebraniu komendy \texttt{RESET} scena jest przeładowywana bez zrywania połączenia, a~serwer odsyła początkową obserwację.
+Po otrzymaniu akcji \texttt{0} albo \texttt{1} środowisko wywołuje impuls skoku (wyłącznie dla wartości \texttt{1}), wykonuje \texttt{actionRepeat} $= 4$ kroki fizyki (\texttt{FixedUpdate}, co przy domyślnym kroku $0{,}02\ \text{s}$ odpowiada $0{,}08\ \text{s}$ na decyzję, tj.\ $12{,}5$ decyzji na sekundę), oblicza nagrodę i~zwraca pakiet w~formacie JSON zawierający wektor stanu, wartość nagrody, flagę zakończenia epizodu (\texttt{done}) oraz aktualny wynik punktowy.
+Wektor obserwacji składa się z~czterech znormalizowanych wartości odpowiadających formalizacji z~rozdziału~3.2: pozycji pionowej królika (odpowiednika ptaka w~klasycznym Flappy Bird; \texttt{bird\_y}), prędkości pionowej (\texttt{bird\_velocity}), odległości poziomej do najbliższej przeszkody (\texttt{pipe\_dist\_x}) oraz wysokości środka nadchodzącej szczeliny (\texttt{pipe\_gap\_y}).
+
+\textbf{Warstwa Python (\texttt{env.py}).}
+Klasa \texttt{FlappyUnityEnv} nawiązuje połączenie TCP z~serwerem Unity i~udostępnia interfejs zgodny ze standardową pętlą uczenia ze wzmocnieniem:
+\begin{itemize}
+    \item \texttt{reset()} -- wysyła komendę \texttt{RESET} i~zwraca początkowy 4-elementowy wektor stanu,
+    \item \texttt{step(action)} -- sprawdza poprawność akcji (\texttt{assert action in (0, 1)}), przesyła ją do Unity i~zwraca krotkę \texttt{(next\_state, reward, done, info)},
+    \item \texttt{close()} -- zamyka połączenie sieciowe i~zwalnia zasoby gniazda.
+\end{itemize}
+Opcjonalny przełącznik \texttt{normalize\_rewards} umożliwia skalowanie nagród na potrzeby eksperymentów poprzez dzielenie wartości dodatnich przez $10$, a~ujemnych przez $100$ (sprowadzając bazowe nagrody $+10 / +0{,}1 / -100$ do skali $+1{,}0 / +0{,}01 / -1{,}0$). Domyślnie przekazywane są oryginalne wartości zwracane przez Unity.
 
 \subsection{Agent bazowy}
 
-Należy opisać agenta losowego, heurystycznego albo inny baseline wykorzystany do porównania z agentem uczącym się.
+W~module \texttt{baseline\_agent.py} zaimplementowano dwa algorytmy bazowe (\textit{baseline}), uruchamiane za pomocą flagi \texttt{--mode baseline}:
+\begin{itemize}
+    \item \textbf{Agent losowy (\texttt{RandomAgent}):} nie korzysta z~obserwacji środowiska; w~każdym kroku wybiera akcję skoku z~prawdopodobieństwem $0{,}15$, a~w~przeciwnym razie pozwala na swobodny opad pod wpływem grawitacji. Wykorzystuje jawne ziarno generatora liczb losowych (\texttt{seed}) w~celu zachowania powtarzalności i~wyznacza dolną granicę skuteczności.
+    \item \textbf{Agent heurystyczny (\texttt{HeuristicAgent}):} deterministyczny sterownik regułowy wykorzystujący aktualny stan środowiska. Inicjuje skok wtedy, gdy znormalizowana pozycja pionowa królika znajduje się poniżej środka szczeliny z~niewielkim marginesem ($y_{\mathrm{bird}} < y_{\mathrm{gap}} - 0{,}05$), a~jego znormalizowana prędkość wznoszenia nie przekracza progu $v_y < 0{,}35$. Stanowi prosty i~uczciwy punkt odniesienia oparty na regułach dla agenta DQN.
+\end{itemize}
+Obaj agenci poprawnie wykonują pełne epizody bez błędów programu, a~ich wyniki służą jako punkt odniesienia w~zaplanowanych eksperymentach porównawczych.
 
 \subsection{Agent uczący się}
 
-Należy opisać zastosowany algorytm RL lub DRL, jego parametry oraz sposób implementacji. W przypadku Q-tab należy opisać reprezentację tablicy wartości. W przypadku DRL należy opisać wejścia modelu, wyjścia modelu, architekturę oraz sposób uczenia.
+Jako właściwy algorytm sterowania zastosowano metodę \textbf{Deep Q-Network (DQN)}, zaimplementowaną w~bibliotece PyTorch (\texttt{dqn\_agent.py}) z~mechanizmem bufora powtórek (\textit{Experience Replay}) oraz oddzielną siecią docelową (\textit{Target Network}).
 
-\section{Plan eksperymentów}
+\textbf{Przestrzeń wejść i~wyjść.}
+Model przyjmuje na wejściu 4-elementowy wektor znormalizowanego stanu $s$ i~zwraca dwie wartości funkcji jakości akcji $Q(s, a)$ odpowiadające akcjom dyskretnym: \texttt{0} (brak skoku) oraz \texttt{1} (skok).
 
-Należy opisać eksperymenty zaplanowane w celu oceny działania agenta.
+\textbf{Architektura sieci.}
+Aproksymator funkcji wartości \texttt{QNetwork} zrealizowano jako wielowarstwowy perceptron (MLP) o~strukturze $4 \rightarrow 64 \rightarrow 64 \rightarrow 2$ z~funkcją aktywacji \texttt{ReLU} w~obu warstwach ukrytych oraz liniową warstwą wyjściową. Algorytm utrzymuje dwie kopie parametrów: sieć główną (\texttt{policy\_net}), aktualizowaną gradientowo, oraz sieć docelową (\texttt{target\_net}), synchronizowaną z~siecią główną co $200$ kroków optymalizacji.
+
+\textbf{Proces uczenia i~eksploracja.}
+Kolejne przejścia $(s_t, a_t, r_t, s_{t+1}, \mathrm{done}_t)$ zapisywane są w~buforze powtórek o~pojemności $50\,000$ próbek. Po zgromadzeniu co najmniej \texttt{batch\_size} $= 64$ przejść w~każdym kroku losowana jest paczka ucząca (\textit{minibatch}), co ogranicza autokorelację czasową danych. Wartość docelowa równania Bellmana wyznaczana jest na podstawie sieci docelowej:
+\begin{equation}
+    y_t = r_t + \gamma (1 - \mathrm{done}_t) \max_{a'} Q_{\mathrm{target}}(s_{t+1}, a').
+\end{equation}
+Do obliczania błędu wykorzystano stratę Hubera (\texttt{SmoothL1Loss}), minimalizowaną za pomocą optymalizatora \texttt{Adam}. Eksploracja realizowana jest strategią $\varepsilon$-greedy z~wykładniczym zanikiem parametru $\varepsilon$ po każdym epizodzie (od $1{,}0$ do $0{,}01$ przy mnożniku $0{,}985$, co powoduje osiągnięcie dolnego progu po $305$ epizodach). Podczas losowego wyboru akcji skok losowany jest z~asymetrycznym prawdopodobieństwem $0{,}2$ (zamiast $0{,}5$), aby ograniczyć natychmiastowe wyloty ponad górną krawędź ekranu. W~fazie ewaluacji (\texttt{eval\_mode}) eksploracja jest wyłączona i~agent zawsze wybiera akcję o~najwyższej estymowanej wartości $Q(s, a)$.
+
+Najważniejsze hiperparametry zaimplementowanego agenta zestawiono poniżej:
 
 \begin{center}
-\begin{tabular}{p{0.24\textwidth}p{0.30\textwidth}p{0.30\textwidth}}
+\begin{tabular}{p{0.44\textwidth}p{0.40\textwidth}}
 \toprule
-Eksperyment & Co jest zmieniane? & Co jest mierzone? \\
+Parametr & Wartość \\
 \midrule
-E1 & Do uzupełnienia & Do uzupełnienia \\
-E2 & Do uzupełnienia & Do uzupełnienia \\
-E3 & Do uzupełnienia & Do uzupełnienia \\
+Wymiar stanu / akcji & $4$ / $2$ \\
+Architektura warstw ukrytych (\texttt{hidden\_dim}) & $64$ (dwie warstwy, \texttt{ReLU}) \\
+Współczynnik uczenia (\texttt{lr}) & $1 \times 10^{-3}$ \\
+Współczynnik dyskontowania ($\gamma$) & $0{,}99$ \\
+Parametr $\varepsilon$ (start / koniec / zanik) & $1{,}0$ / $0{,}01$ / $0{,}985$ \\
+Rozmiar paczki (\texttt{batch\_size}) & $64$ \\
+Okres aktualizacji sieci docelowej & co $200$ kroków \\
+Pojemność bufora powtórek & $50\,000$ \\
+Optymalizator / funkcja straty & \texttt{Adam} / \texttt{SmoothL1Loss} \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-W tej sekcji należy wskazać:
+\section{Plan eksperymentów}
+
+W~celu rzetelnej oceny działania agenta DQN zaplanowano trzy kolejne eksperymenty (E1--E3), prowadzone zgodnie z~zasadą zmiany jednego głównego czynnika względem punktu odniesienia.
+
+\vspace{0.4em}
+\begin{center}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.19\textwidth}
+                    >{\raggedright\arraybackslash}p{0.39\textwidth}
+                    >{\raggedright\arraybackslash}p{0.34\textwidth} @{}}
+\toprule
+\textbf{Eksperyment} & \textbf{Co jest zmieniane?} & \textbf{Co jest mierzone?} \\
+\midrule
+\textbf{E1}\newline(punkt odniesienia) & Porównanie agentów bazowych (\texttt{RandomAgent}, \texttt{HeuristicAgent}) z~bazowym agentem DQN. & Średni zwrot, średni i~maksymalny wynik punktowy, długość epizodu oraz skuteczność dotarcia do progów trudności. \\
+\addlinespace[5pt]
+\textbf{E2}\newline(dyskretyzacja sterowania) & Zmniejszenie parametru \texttt{actionRepeat} z~$4$ do~$2$ (krok decyzyjny $80 \rightarrow 40\ \text{ms}$, tj.\ $12{,}5 \rightarrow 25{,}0$ decyzji/s). & Zdolność przekraczania progów $50$, $75$ i~$100$ punktów, średni wynik w~ewaluacji oraz stabilność procesu uczenia. \\
+\addlinespace[5pt]
+\textbf{E3}\newline(nagroda i~stan) & Na lepszym ustawieniu \texttt{actionRepeat} z~wariantu~E2: włączenie skalowania nagród (\texttt{normalize\_rewards} $=$ \texttt{True}) lub zwiększenie wagi centrowania (np.\ $0{,}15 \rightarrow 0{,}35$); opcjonalnie rozszerzenie stanu o~prędkość rur i~szerokość szczeliny. & Szybkość zbieżności uczenia, średni zwrot oraz średni i~najlepszy wynik końcowy w~fazie ewaluacji. \\
+\bottomrule
+\end{tabular}
+\end{center}
+\vspace{0.4em}
+
+\noindent Założenia metodyczne planowanych badań:
 \begin{itemize}
-    \item liczbę epizodów uczenia,
-    \item liczbę powtórzeń eksperymentu albo uzasadnienie braku powtórzeń,
-    \item parametry uczenia,
-    \item metryki oceny,
-    \item warianty środowiska, map lub funkcji nagrody,
-    \item sposób porównania z agentem bazowym.
+    \item \textbf{Liczba epizodów uczenia:} $1000$ epizodów na każdy przebieg treningowy (przy górnym limicie $100$ pokonanych rur w~epizodzie). Ewaluacja wytrenowanych modeli oraz pomiary agentów bazowych zostaną przeprowadzone w~osobnej fazie testowej (\texttt{eval\_mode}, bez eksploracji, $\varepsilon = 0$) na stałej próbie $50$ epizodów dla każdego wariantu.
+    \item \textbf{Liczba powtórzeń eksperymentu:} dla każdego wariantu uczącego się zaplanowano po $3$ niezależne uruchomienia z~różnymi ziarnami generatora liczb losowych (\texttt{seed}), aby ocenić powtarzalność wyników i~wpływ losowego układu przeszkód oraz inicjalizacji wag. W~razie ograniczeń czasowych wynikających z~komunikacji TCP z~silnikiem Unity liczba pełnych powtórzeń dla testów pomocniczych może zostać ograniczona, co zostanie jawnie uzasadnione przy omawianiu wyników.
+    \item \textbf{Parametry uczenia:} wariant bazowy E1 korzysta z~hiperparametrów opisanych w~rozdziale~4.4 (MLP $4 \rightarrow 64 \rightarrow 64 \rightarrow 2$ z~aktywacją \texttt{ReLU}, \texttt{lr} $= 1 \times 10^{-3}$, $\gamma = 0{,}99$, zanik $\varepsilon$ od $1{,}0$ do $0{,}01$ przy mnożniku $0{,}985$, \texttt{batch\_size} $= 64$, bufor powtórek $50\,000$, synchronizacja sieci docelowej co $200$ kroków, optymalizator \texttt{Adam}, funkcja straty \texttt{SmoothL1Loss}). W~wariantach E2--E3 zmieniany jest wyłącznie czynnik wskazany w~tabeli.
+    \item \textbf{Metryki oceny:} średni i~maksymalny wynik punktowy (liczba pokonanych rur), średni zwrot (suma nagród w~epizodzie), średnia długość epizodu (liczba kroków przeżycia), odsetek epizodów przekraczających kolejne progi trudności ($25$, $50$, $75$ oraz cel $100$ rur) oraz stabilność uczenia (odchylenie standardowe i~średnia krocząca z~ostatnich epizodów).
+    \item \textbf{Warianty środowiska i~funkcji nagrody:} wszystkie testy wykonywane są w~tym samym środowisku Flappy Rabby z~progresywnym wzrostem trudności (przyspieszanie po $10$.~punkcie, zwężanie szczeliny na progach $25$, $50$ i~$75$). Badane modyfikacje obejmują częstotliwość podejmowania decyzji (\texttt{actionRepeat} $= 4$ vs $2$), skalowanie nagrody (\texttt{normalize\_rewards} $=$ \texttt{False} vs \texttt{True}, sprowadzające nagrody do $+1{,}0 / +0{,}01 / -1{,}0$), wagę kary za odchylenie od osi szczeliny oraz opcjonalne wzbogacenie obserwacji o~cechy opisujące aktualną trudność gry.
+    \item \textbf{Sposób porównania z~agentem bazowym:} najlepszy zapisany model DQN z~każdego eksperymentu zostanie zestawiony w~trybie ewaluacji ($\varepsilon = 0$) z~dwoma agentami bazowymi uruchamianymi flagą \texttt{--mode baseline}: \texttt{RandomAgent} (dolna granica jakości) oraz deterministycznym \texttt{HeuristicAgent} (punkt odniesienia oparty na regułach). Porównanie odbędzie się na tych samych parametrach środowiska i~dla jednakowej liczby epizodów testowych.
+    \item \textbf{Planowane tabele i~wykresy:} do rozdziału~6 trafią: tabela zbiorcza porównująca agentów bazowych z~wariantami E1--E3 (zwrot, wynik, długość epizodu), wykresy przebiegu uczenia (wynik i~zwrot względem numeru epizodu wraz ze średnią kroczącą) oraz zestawienie odsetka epizodów osiągających progi $25$, $50$, $75$ i~$100$ punktów.
 \end{itemize}
 
 \section{Wyniki}
@@ -219,18 +330,64 @@ Należy zinterpretować wyniki. W tej części należy odpowiedzieć m.in. na py
 
 \section{Instrukcja uruchomienia}
 
-Należy opisać sposób uruchomienia projektu od czystego repozytorium. Przykładowo:
+Poniżej opisano uruchomienie projektu od czystego repozytorium.
+Wymagane są: Git, Python~3.10+ oraz Unity~6 (projekt tworzony w wersji 6000.6.x).
+
+\subsection*{1. Pobranie repozytorium i zależności Pythona}
 
 \begin{verbatim}
-git clone https://github.com/...
-cd nazwa-repozytorium
+git clone https://github.com/PATER10/flappy-bird-reinforcement-learning-project.git
+cd flappy-bird-reinforcement-learning-project
 python -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
-python src/main.py
 \end{verbatim}
 
-Należy również wskazać, jak odtworzyć eksperymenty oraz gdzie zapisywane są wyniki.
+Na systemie Linux/macOS aktywacja środowiska wirtualnego to \texttt{source .venv/bin/activate}.
+
+\subsection*{2. Uruchomienie środowiska Unity}
+
+\begin{enumerate}
+    \item Otworzyć w Unity Hub katalog \texttt{src/Flappy\_Rabby}.
+    \item Załadować scenę \texttt{Assets/Scenes/SampleScene.unity}.
+    \item Upewnić się, że obiekt \texttt{RLBridge} (skrypt \texttt{RLTcpServer}) jest aktywny -- nasłuchuje na porcie 5005.
+    \item Wcisnąć \textbf{Play} w edytorze Unity \emph{przed} uruchomieniem skryptu Pythona.
+\end{enumerate}
+
+Do ręcznego grania należy wyłączyć obiekt \texttt{RLBridge} i sterować strzałką w górę.
+Do treningu i ewaluacji \texttt{RLBridge} musi być włączony.
+Opcja \texttt{Hide Rendering} na komponencie przyspiesza trening (bez podglądu obrazu); odznaczenie pozwala obserwować zachowanie agenta.
+
+\subsection*{3. Tryby pracy agenta (Python)}
+
+Kolejność zawsze ta sama: najpierw \textbf{Play} w Unity, potem komenda w katalogu głównym repozytorium.
+
+\begin{verbatim}
+# Agenci bazowi (losowy + heurystyczny)
+python src/main.py --mode baseline
+
+# Trening DQN (domyślnie 300 epizodów)
+python src/main.py --mode train --episodes 300 --seed 42
+
+# Trening ze skalowanymi nagrodami
+python src/main.py --mode train --episodes 300 --norm-rewards
+
+# Ewaluacja najlepszego zapisanego modelu
+python src/main.py --mode eval
+\end{verbatim}
+
+\subsection*{4. Wyniki i odtwarzanie eksperymentów}
+
+W trakcie treningu pliki trafiają do katalogu \texttt{results/}:
+\begin{itemize}
+    \item \texttt{dqn\_base\_best.pth} -- najlepszy model według wyniku punktowego,
+    \item \texttt{dqn\_base\_final.pth} -- stan po ostatnim epizodzie,
+    \item \texttt{dqn\_base\_log.csv} -- historia epizodów (nagroda, wynik, kroki, $\varepsilon$),
+    \item \texttt{dqn\_base\_learning\_curve.png} -- wykres procesu uczenia.
+\end{itemize}
+Tryb \texttt{--mode eval} wczytuje \texttt{results/dqn\_base\_best.pth} i raportuje metryki na epizodach testowych bez eksploracji.
+Powtarzalność wspomaga flaga \texttt{--seed}.
+Aby odtworzyć eksperyment, należy ponownie uruchomić Unity w trybie \texttt{RLBridge} oraz odpowiadającą komendę \texttt{train}/\texttt{baseline}/\texttt{eval} z tymi samymi argumentami.
 
 \section{Wsparcie AI}
 
@@ -242,6 +399,7 @@ W tej sekcji należy obowiązkowo opisać wykorzystanie narzędzi sztucznej inte
 Data & Narzędzie/model & Cel użycia & Transkrypt / link / zakres \\
 \midrule
 26/10/2026 - 05/11/2026 & Gemini 3.1 PRO & Konsultacja w celu wybrania tematu projektu, pomoc w pisaniu 3 pierwszych rozdziałów raportu & https://share.gemini.google/KI2bDKycjaVm / Wszystkie treści zostały dogłębnie przeanalizowane i dostosowane do wymagań, zgodne opisy zostały ujęte w raporcie \\
+20/11/2026 - 17/12/2026 & Gemini Hydrogen & Tworzenie raportu, propozycja eksperymentów, przygotowanie kodu agenta DQN, serwera RL TCP, skryptu do obliczeń ograniczeń środowiska oraz instrukcji uruchomienia & https://share.gemini.google/CqGKNzGf76pN / Wygenerowany kod serwera TCP (\texttt{RLTcpServer.cs}), agenta DQN (\texttt{src/dqn\_agent.py}) oraz instrukcję uruchomienia zintegrowano z projektem Unity i zweryfikowano lokalnie w środowisku .venv. Skrypt \texttt{experiments/verify\_kinematics.py} uruchomiono lokalnie, potwierdzając wyniki i aktualizując przedziały okien czasowych (103--147 ms oraz 53--59 ms); treści raportu i plan eksperymentów E1--E3 zweryfikowano pod kątem zgodności z projektem \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -255,8 +413,14 @@ Student powinien także wyjaśnić, które elementy wygenerowane lub zasugerowan
 W tej sekcji należy wskazać wykorzystane źródła: książki, artykuły naukowe, dokumentację bibliotek, materiały wykładowe oraz inne źródła użyte podczas pracy nad projektem.
 
 \begin{thebibliography}{9}
-\bibitem{sutton_barto}
-R. S. Sutton, A. G. Barto, \textit{Reinforcement Learning: An Introduction}, 2nd ed., MIT Press, 2018.
+\bibitem{gmtk_unity_tutorial}
+Game Maker's Toolkit, \textit{The Unity Tutorial For Complete Beginners}, YouTube, 02.12.2022 (poradnik wykorzystany jako baza do zbudowania gry w~Unity), \url{http://www.youtube.com/watch?v=XtQMytORBmM}, data dostępu: 17.12.2026.
+
+\bibitem{rabbit_asset}
+aeynit, \textit{Rabbit} (grafika królika), itch.io, \url{https://aeynit.itch.io/rabbit}, data dostępu: 17.12.2026.
+
+\bibitem{pipes_asset}
+Zasoby graficzne przeszkód (\textit{pipes}), Dropbox, \url{https://www.dropbox.com/scl/fo/h8k4jhq564idb46j31czk/AHeDl5TZW6pZi6ZmSCXiaaM?rlkey=hn50slzeizx0602xxduvzw8kc&e=1&dl=0}, data dostępu: 17.12.2026.
 \end{thebibliography}
 
 \end{document}
