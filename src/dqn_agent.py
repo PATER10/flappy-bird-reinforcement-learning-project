@@ -42,6 +42,12 @@ class ReplayBuffer:
     def __len__(self):
         return len(self.buffer)
 
+    def export(self):
+        return list(self.buffer)
+
+    def load_export(self, items):
+        self.buffer = deque(items, maxlen=self.buffer.maxlen)
+
 
 class DQNAgent:
     def __init__(
@@ -133,3 +139,27 @@ class DQNAgent:
     def load(self, path: str):
         self.policy_net.load_state_dict(torch.load(path, map_location=self.device))
         self.target_net.load_state_dict(self.policy_net.state_dict())
+
+    def export_training_state(self) -> dict:
+        return {
+            "policy": self.policy_net.state_dict(),
+            "target": self.target_net.state_dict(),
+            "optimizer": self.optimizer.state_dict(),
+            "epsilon": self.epsilon,
+            "train_steps": self.train_steps,
+            "memory": self.memory.export(),
+            "rng_python": random.getstate(),
+            "rng_numpy": np.random.get_state(),
+            "rng_torch": torch.get_rng_state(),
+        }
+
+    def load_training_state(self, payload: dict):
+        self.policy_net.load_state_dict(payload["policy"])
+        self.target_net.load_state_dict(payload["target"])
+        self.optimizer.load_state_dict(payload["optimizer"])
+        self.epsilon = float(payload["epsilon"])
+        self.train_steps = int(payload["train_steps"])
+        self.memory.load_export(payload["memory"])
+        random.setstate(payload["rng_python"])
+        np.random.set_state(payload["rng_numpy"])
+        torch.set_rng_state(payload["rng_torch"])
