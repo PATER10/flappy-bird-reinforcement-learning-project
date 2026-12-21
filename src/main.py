@@ -128,6 +128,29 @@ def load_checkpoint(path: str) -> dict:
         return torch.load(path, map_location="cpu")
 
 
+def watch_agent(env: FlappyUnityEnv, agent, episodes: int = 0):
+    ep = 0
+    best_score = 0
+    print("Podglad: Ctrl+C konczy ogladanie. Nic nie jest zapisywane do results/.")
+    while episodes <= 0 or ep < episodes:
+        ep += 1
+        state = env.reset()
+        done = False
+        ep_reward = 0.0
+        steps = 0
+        while not done:
+            action = agent.select_action(state, eval_mode=True)
+            state, reward, done, info = env.step(action)
+            ep_reward += reward
+            steps += 1
+        score = info["score"]
+        best_score = max(best_score, score)
+        print(
+            f"Watch epizod {ep:4d} | Wynik: {score:3d} (Najlepszy: {best_score:3d}) | "
+            f"Nagroda: {ep_reward:7.2f} | Kroki: {steps:4d}"
+        )
+
+
 def plot_learning_curve(history, save_path: str, title_suffix: str):
     eps = [h[0] for h in history]
     rews = [h[1] for h in history]
@@ -252,7 +275,7 @@ def train_dqn(
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Flappy Rabby RL - Trening i ewaluacja")
-    parser.add_argument("--mode", choices=["baseline", "train", "eval"], default="train")
+    parser.add_argument("--mode", choices=["baseline", "train", "eval", "watch"], default="train")
     parser.add_argument("--episodes", type=int, default=300, help="Liczba epizodow treningu DQN")
     parser.add_argument("--eval-episodes", type=int, default=50, help="Liczba epizodow ewaluacji / baseline")
     parser.add_argument("--norm-rewards", action="store_true", help="Uzyj przeskalowanych nagrod (+1/+0.01/-1)")
@@ -261,6 +284,7 @@ if __name__ == "__main__":
     parser.add_argument("--overwrite", action="store_true", help="Pozwol nadpisac pliki tego samego przebiegu i seeda")
     parser.add_argument("--resume", action="store_true", help="Wznow trening z ostatniego checkpointu")
     parser.add_argument("--checkpoint-every", type=int, default=10, help="Co ile epizodow zapisywac checkpoint")
+    parser.add_argument("--watch-episodes", type=int, default=0, help="Liczba epizodow podgladu; 0 = az do Ctrl+C")
     args = parser.parse_args()
 
     prefix = run_prefix(args.run_name, args.seed)
@@ -316,6 +340,10 @@ if __name__ == "__main__":
             ],
             args.overwrite,
         )
+    elif args.mode == "watch":
+        model_path = result_path(prefix, "best.pth")
+        if not os.path.exists(model_path):
+            raise SystemExit(f"Brak modelu do podgladu: {model_path}")
 
     env = FlappyUnityEnv(normalize_rewards=args.norm_rewards)
     try:
@@ -370,5 +398,14 @@ if __name__ == "__main__":
             print(f"Zapisano ewaluacje: {summary_path}")
             print(f"Zapisano epizody:   {episodes_path}")
             print(f"Wczytano model:     {model_path}")
+        elif args.mode == "watch":
+            agent = DQNAgent(state_dim=env.state_dim, action_dim=env.action_dim, seed=args.seed)
+            model_path = result_path(prefix, "best.pth")
+            agent.load(model_path)
+            print(f"Wczytano model: {model_path}")
+            try:
+                watch_agent(env, agent, episodes=args.watch_episodes)
+            except KeyboardInterrupt:
+                print("\nPodglad zatrzymany.")
     finally:
         env.close()

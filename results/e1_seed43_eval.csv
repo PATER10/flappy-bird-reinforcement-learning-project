@@ -1,0 +1,2 @@
+agent,run_name,seed,episodes,mean_reward,mean_score,max_score,mean_length,success_rate,rate_25,rate_50,rate_75,rate_100
+DQN,e1,43,50,273.8827999999994,31.72,56,840.04,0.0,76.0,16.0,0.0,0.0
