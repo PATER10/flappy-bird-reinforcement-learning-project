@@ -24,6 +24,9 @@ public class RLTcpServer : MonoBehaviour
     public float pipeSpacing = 22f;
     public float maxFlapVelocity = 20f;
 
+    [Header("Funkcja nagrody")]
+    public float centeringWeight = 0.15f;
+
     private TcpListener tcpListener;
     private TcpClient connectedClient;
     private StreamWriter writer;
@@ -185,7 +188,7 @@ public class RLTcpServer : MonoBehaviour
 
             GetNormalizedObservation(out float normBirdY, out _, out _, out float normGapY);
             float verticalError = Mathf.Abs(normBirdY - normGapY);
-            float reward = 0.1f - 0.15f * verticalError;
+            float reward = 0.1f - centeringWeight * verticalError;
             bool done = false;
 
             if (logic != null)

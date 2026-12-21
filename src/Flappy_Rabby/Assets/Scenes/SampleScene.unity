@@ -1095,10 +1095,11 @@ MonoBehaviour:
   port: 5005
   simulationSpeed: 10
   actionRepeat: 4
-  hideRendering: 0
+  hideRendering: 1
   pipeHalfWidth: 2.14
   pipeSpacing: 22
   maxFlapVelocity: 20
+  centeringWeight: 0.35
 --- !u!1 &1259755481
 GameObject:
   m_ObjectHideFlags: 0
